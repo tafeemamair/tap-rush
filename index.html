@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Tap Rush — Cyber Arcade</title>
+  <!-- Google Fonts for retro/futuristic typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient cyber background matrix grid/glows -->
+  <div class="bg-glow bg-glow-blue"></div>
+  <div class="bg-glow bg-glow-pink"></div>
+  <div class="bg-grid"></div>
+
+  <!-- Main Game Wrapper -->
+  <div id="app-container">
+    
+    <!-- Screen 1: Start Screen -->
+    <section id="start-screen" class="screen active">
+      <div class="logo-container">
+        <h1 class="game-title">
+          <span class="text-tap">TAP</span>
+          <span class="text-rush">RUSH</span>
+        </h1>
+        <div class="tagline">Tap the targets before they disappear!</div>
+      </div>
+
+      <div class="menu-card glass-panel">
+        <div class="high-score-badge">
+          <svg class="trophy-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18 2H6v2H2v6c0 3.31 2.69 6 6 6h1.22c.79 1.95 2.5 3.39 4.78 3.86V22H8v2h8v-2h-4v-2.14c2.28-.47 3.99-1.91 4.78-3.86H18c3.31 0 6-2.69 6-6V4h-4V2zM8 12c-2.21 0-4-1.79-4-4V6h4v6zm12-4c0 2.21-1.79 4-4 4V6h4v2z"/>
+          </svg>
+          <div class="high-score-label">BEST RECORD</div>
+          <div id="start-high-score" class="high-score-value">0000</div>
+        </div>
+
+        <button id="btn-start" class="btn btn-primary btn-glow">
+          <span>START MISSION</span>
+          <div class="btn-ripple"></div>
+        </button>
+      </div>
+
+      <div class="credits">VIRTUAL ARCADE PROTOCOL v1.0</div>
+    </section>
+
+    <!-- Screen 2: Game Screen -->
+    <section id="game-screen" class="screen">
+      <!-- HUD Header -->
+      <header class="game-hud glass-panel">
+        <div class="hud-item score-box">
+          <span class="hud-label">SCORE</span>
+          <span id="hud-score" class="hud-value neon-blue">000</span>
+        </div>
+
+        <div class="hud-item record-box">
+          <span class="hud-label">BEST</span>
+          <span id="hud-high-score" class="hud-value neon-amber">000</span>
+        </div>
+
+        <div class="hud-item lives-box">
+          <span class="hud-label">SHIELDS</span>
+          <div id="lives-container" class="hud-lives">
+            <!-- Dynamic hearts will be spawned here -->
+          </div>
+        </div>
+      </header>
+
+      <!-- Interactive target zone -->
+      <div id="play-area">
+        <!-- Target will spawn dynamically inside here -->
+        <canvas id="effects-canvas"></canvas>
+      </div>
+    </section>
+
+    <!-- Screen 3: Game Over Screen -->
+    <section id="gameover-screen" class="screen">
+      <div class="logo-container">
+        <h2 class="game-over-title">MISSION FAILED</h2>
+        <p class="game-over-subtitle">Your shields collapsed</p>
+      </div>
+
+      <div class="gameover-card glass-panel">
+        <div class="score-grid">
+          <div class="final-score-block">
+            <span class="block-label">FINAL SCORE</span>
+            <span id="gameover-score" class="block-value neon-pink">000</span>
+          </div>
+          <div class="final-score-block">
+            <span class="block-label">BEST SCORE</span>
+            <span id="gameover-high-score" class="block-value neon-amber">000</span>
+          </div>
+        </div>
+
+        <div id="new-record-banner" class="new-record-banner hidden">
+          <span>NEW SYSTEM RECORD!</span>
+        </div>
+
+        <button id="btn-restart" class="btn btn-secondary btn-glow">
+          <span>REPLAY SYSTEM</span>
+          <div class="btn-ripple"></div>
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
